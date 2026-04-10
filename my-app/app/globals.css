@@ -1,0 +1,215 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* ── Page backgrounds ── */
+  --color-dark-950: #FFFFFF;
+  --color-dark-900: #FDFAF7;
+  --color-dark-800: #F8F1EA;
+  --color-dark-700: #FFFFFF;
+  --color-dark-600: #F0E6DC;
+
+  /* ── Brand accents ── */
+  --color-peach-50:  #FFFCF8;
+  --color-peach-100: #FEF2E7;
+  --color-peach-200: #FADEB3;   /* secondary */
+  --color-peach-300: #EDB896;   /* mid-peach — now more visible */
+  --color-peach-400: #D99780;   /* primary   */
+  --color-peach-500: #BE7D62;
+  --color-peach-600: #9E6046;
+
+  /* ── Warm neutrals ── */
+  --color-warm-50:  #1A0F0A;
+  --color-warm-100: #1A0F0A;   /* primary text   */
+  --color-warm-200: #2D1A12;
+  --color-warm-300: #3D2820;
+  --color-warm-400: #6B4A40;   /* secondary text */
+  --color-warm-500: #9A7D73;   /* muted text     */
+  --color-warm-600: #8A6A60;   /* border base    */
+  --color-warm-700: #6B4A40;
+
+  /* ── Blush ── */
+  --color-blush-100: #FEF0E8;
+  --color-blush-200: #FADEB3;
+
+  /* ── Fonts ── */
+  --font-display: var(--font-playfair);
+  --font-sans:    var(--font-dm-sans);
+}
+
+:root {
+  --background: #FFFFFF;
+  --foreground: #1A0F0A;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Button press (Emil Kowalski: scale 0.97 on active, fast ease-out) ── */
+.btn-press {
+  transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1),
+              background-color 150ms cubic-bezier(0.23, 1, 0.32, 1),
+              color 150ms cubic-bezier(0.23, 1, 0.32, 1),
+              border-color 150ms cubic-bezier(0.23, 1, 0.32, 1),
+              box-shadow 150ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.btn-press:active { transform: scale(0.97); }
+
+/* ── Hover lift — base transition always present (Emil: no-transition-on-enter-only) ── */
+.hover-lift {
+  transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1),
+              box-shadow 220ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(26, 15, 10, 0.09);
+  }
+}
+
+/* ── Card base ── */
+.card {
+  background: #FFFFFF;
+  border: 1px solid rgba(138, 106, 96, 0.12);
+  border-radius: 1.5rem;
+  transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1),
+              box-shadow 220ms cubic-bezier(0.23, 1, 0.32, 1),
+              border-color 220ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(26, 15, 10, 0.09);
+    border-color: rgba(217, 151, 128, 0.25);
+  }
+}
+
+/* ── Infinite horizontal scroll ── */
+@keyframes scroll-left {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.animate-scroll-left {
+  animation: scroll-left 44s linear infinite;
+}
+@media (hover: hover) and (pointer: fine) {
+  .animate-scroll-left:hover { animation-play-state: paused; }
+}
+
+/* ── Fade-up entry — starts at scale(0.97) not scale(1) for natural feel ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0)    scale(1);    }
+}
+.animate-fade-up {
+  animation: fadeUp 650ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+/* ── Stagger ── */
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+
+/* ── Quiz outline button hover (CSS-only, no event handlers needed) ── */
+@media (hover: hover) and (pointer: fine) {
+  .quiz-outline-btn:hover {
+    background-color: rgba(217, 151, 128, 0.08);
+  }
+}
+
+/* ── Float animation (hero badges, decorative elements) ── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-7px); }
+}
+.animate-float       { animation: float 4s ease-in-out infinite; }
+.animate-float-delay { animation: float 4s 1.6s ease-in-out infinite; }
+
+/* ── CSS scroll-driven section reveals ── */
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+@supports (animation-timeline: view()) {
+  .sr {
+    animation: reveal-up 0.65s cubic-bezier(0.23, 1, 0.32, 1) both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 28%;
+  }
+  /* Stagger via entry-range offsets — works with scroll-driven timelines */
+  .sr-d1 { animation-range: entry 4%  entry 30%; }
+  .sr-d2 { animation-range: entry 9%  entry 35%; }
+  .sr-d3 { animation-range: entry 14% entry 40%; }
+  .sr-d4 { animation-range: entry 19% entry 45%; }
+}
+
+/* ── Nav scroll shadow (CSS scroll-driven) ── */
+@keyframes nav-scroll {
+  from { box-shadow: 0 0 0 0 rgba(26,15,10,0); }
+  to   { box-shadow: 0 2px 20px 0 rgba(26,15,10,0.08); }
+}
+@supports (animation-timeline: scroll()) {
+  .nav-shadow-scroll {
+    animation: nav-scroll linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0px 90px;
+  }
+}
+
+/* ── Dot progress fill ── */
+@keyframes dot-progress {
+  from { width: 0%; }
+  to   { width: 100%; }
+}
+
+/* ── Carousel page transitions ── */
+@keyframes carousel-next {
+  from { opacity: 0; transform: translateX(36px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes carousel-prev {
+  from { opacity: 0; transform: translateX(-36px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.carousel-next { animation: carousel-next 420ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+.carousel-prev { animation: carousel-prev 420ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .carousel-next, .carousel-prev { animation: none; }
+}
+
+/* ── Quiz step slide-in ── */
+@keyframes quiz-slide-in {
+  from { opacity: 0; transform: translateX(14px); }
+  to   { opacity: 1; transform: translateX(0);   }
+}
+.quiz-slide {
+  animation: quiz-slide-in 280ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+/* ── Footer link hover ── */
+.footer-link {
+  transition: color 150ms cubic-bezier(0.23, 1, 0.32, 1);
+  color: #4A3228;
+}
+.footer-link:hover { color: #9A7D73; }
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-scroll-left,
+  .animate-float,
+  .animate-float-delay { animation: none; opacity: 1; }
+  .btn-press, .hover-lift, .card { transition: none; }
+  .quiz-slide { animation: none; }
+  .sr,
+  .sr-d1, .sr-d2, .sr-d3, .sr-d4 { animation: none !important; opacity: 1 !important; transform: none !important; }
+}

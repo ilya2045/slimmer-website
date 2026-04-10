@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run:*)",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(taskkill /PID 27460 /F)",
+      "Bash(netstat -ano)",
+      "Bash(cmd /c \"taskkill /PID 27460 /F\")",
+      "Bash(cmd /c \"taskkill /PID 27460 /F 2>&1\")",
+      "Bash(cmd /c \"tasklist | findstr node\")",
+      "Bash(powershell -Command \"Get-NetTCPConnection -LocalPort 3000 | Select-Object OwningProcess\")"
+    ]
+  }
+}
